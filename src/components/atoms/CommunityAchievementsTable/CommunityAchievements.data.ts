@@ -31,8 +31,8 @@ export const communityAchievements = [
   },
   {
     achievement: 'First to obtain Half-Wine',
-    playerName: 'TBD',
-    date: 'TBD',
+    playerName: 'Serious Mat',
+    date: '12/7/2026',
   },
   {
     achievement: 'First to fish Lobster',
