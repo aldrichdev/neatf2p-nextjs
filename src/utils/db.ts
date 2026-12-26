@@ -12,6 +12,7 @@ const sqlServerSettings = {
   user: process.env.MARIADB_USER,
   password: process.env.MARIADB_PASSWORD,
   charset: 'UTF8MB4_GENERAL_CI',
+  ssl: process.env.MARIADB_CA ? { ca: process.env.MARIADB_CA, rejectUnauthorized: true } : undefined,
 }
 
 const gameDB = mysql({
