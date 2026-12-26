@@ -27,10 +27,3 @@ export const convertBase64StringToBlob = (b64Data: string, contentType = '', sli
   const blob = new Blob(byteArrays, { type: contentType })
   return blob
 }
-
-export const getImageUrlFromBase64 = (base64String: string) => {
-  const convertedBlob = convertBase64StringToBlob(base64String)
-  const convertedUrl = URL.createObjectURL(convertedBlob)
-
-  return convertedUrl
-}
