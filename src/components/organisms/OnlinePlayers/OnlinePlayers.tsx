@@ -1,35 +1,35 @@
-import { useEffect, useState } from 'react'
-import { sendApiRequest } from '@utils/api/apiUtils'
+import { cn } from '@utils/cn'
 
-const OnlinePlayers = () => {
-  const [playerCount, setPlayerCount] = useState<number | undefined>(undefined)
-  const verb = playerCount === 1 ? 'is' : 'are'
+type OnlinePlayersProps = {
+  /** The raw count of players, fetched from the API. */
+  count: number
+  /** Whether the online count is shown in the nav bar. */
+  inNavBar?: boolean
+  className?: string
+}
 
-  useEffect(() => {
-    const fetchOnlinePlayerCount = () => {
-      sendApiRequest('GET', '/api/getOnlinePlayerCount')
-        .then(response => {
-          setPlayerCount(response.data)
-        })
-        .catch((error: string) => error)
-    }
+const OnlinePlayers = ({ count, inNavBar, className }: OnlinePlayersProps) => {
+  const noPlayersOnline = count === 0
 
-    if (playerCount === undefined) {
-      fetchOnlinePlayerCount()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // If there are no players online, show an empty div and make spacing around the heading consistent
-  if (!playerCount) return <div className='-mb-2.5' />
+  if (typeof count !== 'number') return null
 
   return (
-    <div className='flex animate-[fadeUp_0.5s_ease-out_forwards] justify-center transition-colors'>
-      <p className='mt-5 text-center text-xl tracking-[1px] md:m-0'>
-        There {verb} currently <span className='text-primary-main font-semibold'>{playerCount}</span> player
-        {playerCount > 1 ? 's' : ''} online.
-      </p>
-    </div>
+    <p
+      className={cn(
+        'flex items-center justify-center gap-2 text-sm',
+        inNavBar ? 'text-white' : 'text-neutral-600 dark:text-neutral-400',
+        className,
+      )}
+    >
+      <span className='h-2 w-2 rounded-full bg-green-600' aria-hidden />
+      {noPlayersOnline ? (
+        'World is online'
+      ) : (
+        <span>
+          {count} player{count > 1 ? 's' : ''} online
+        </span>
+      )}
+    </p>
   )
 }
 

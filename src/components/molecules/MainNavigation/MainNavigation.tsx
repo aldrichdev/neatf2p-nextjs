@@ -8,15 +8,22 @@ import useAuthentication from '@hooks/useAuthentication'
 import { MobileNavTrigger } from '@atoms/MobileNavTrigger'
 import { navigationItems } from '@consts/navigation'
 import { isLinkActive } from '@utils/navigation'
+import { OnlinePlayers } from '@organisms/OnlinePlayers'
+import { useOnlineCount } from '@hooks/useOnlineCount'
 
 const MainNavigation = () => {
   const { asPath } = useRouter()
   const user = useAuthentication()
+  const onlineCount = useOnlineCount()
 
   return (
     <div className='bg-dark-gray flex items-center justify-between px-5 py-3'>
       <MobileNavTrigger />
-      <span className='flex items-center font-medium whitespace-nowrap text-white'>Neat F2P</span>
+      <div className='flex flex-col items-center justify-center gap-1 md:flex-row md:gap-3'>
+        <span className='flex items-center font-medium whitespace-nowrap text-white'>Neat F2P</span>
+        <OnlinePlayers count={onlineCount} inNavBar />
+      </div>
+
       <ul className='ml-auto hidden items-center gap-5 lg:flex'>
         {navigationItems.map((item: NavigationItem) => (
           <li key={item.path || item.subItems?.[0]?.path} className='flex items-center'>
