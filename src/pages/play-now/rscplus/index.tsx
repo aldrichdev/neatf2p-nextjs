@@ -1,10 +1,12 @@
 import { BodyText } from '@atoms/BodyText'
-import { YouTubeVideo } from '@atoms/YouTubeVideo'
 import { PageHeading } from '@atoms/PageHeading'
 import { renderHead } from '@utils/renderUtils'
 import { BackToLink } from '@molecules/BackToLink'
 import { sharedStyles } from '../../../consts/styles/shared'
 import { StandardLink } from '@atoms/StandardLink'
+import { Callout } from '@atoms/Callout'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@ui/accordion'
+import { DiscordInviteLink } from '@consts/discord'
 
 const RscPlusInfoPage = () => {
   return (
@@ -15,29 +17,107 @@ const RscPlusInfoPage = () => {
       )}
       <div className={sharedStyles.defaultContainer}>
         <PageHeading>How to Play with RSC+</PageHeading>
+        <Callout>
+          This guide will assume you are setting up RSC+ on Windows, but the steps will be similar for other operating
+          systems.
+        </Callout>
+        <BodyText>To play Neat F2P using RSC+, follow these instructions.</BodyText>
+        <Accordion type='multiple'>
+          <AccordionItem value='rscplus-not-installed'>
+            <AccordionTrigger className='font-inter text-md font-bold'>
+              If you do not have RSC+ installed yet
+            </AccordionTrigger>
+            <AccordionContent>
+              <ol className='mt-2 flex flex-col gap-2 text-left text-base'>
+                <li>
+                  1. Download the RSC+ client from{' '}
+                  <StandardLink href='https://rsc.plus' target='_blank'>
+                    https://rsc.plus
+                  </StandardLink>
+                  .
+                </li>
+                <li>
+                  2. Download the Neat F2P world file:{' '}
+                  <StandardLink href='/downloads/01_Neat F2P.ini' target='_blank' download>
+                    01_Neat F2P.ini
+                  </StandardLink>
+                  . Your browser may block the download. If so, click on the download and select the option to download
+                  anyway. This is an RSC+ configuration file that is completely safe to download.
+                </li>
+                <li>3. Extract the downloaded RSC+ ZIP file to your computer.</li>
+                <li>
+                  4. Open <code>rscplus.exe</code>. Answer the prompts about using portable mode and the automatic
+                  update feature (recommended to enable both).
+                </li>
+                <li>
+                  5. Once the client has launched, press <code>CTRL</code> + <code>O</code> to open RSC+ settings.
+                </li>
+                <li>
+                  6. Click the <strong>World List</strong> tab.
+                </li>
+                <li>
+                  7. Drag & drop the <code>01_Neat F2P.ini</code> file over the World List tab to import the Neat F2P
+                  world into RSC+.
+                </li>
+                <li>
+                  8. Click <strong>Apply</strong> then <strong>OK</strong> to apply changes and close RSC+
+                  settings.{' '}
+                </li>
+                <li>
+                  9. <strong>You are ready to play!</strong> Select the Neat F2P world from the world selector at the
+                  bottom of the RSC+ client and log in.
+                </li>
+              </ol>
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value='rscplus-installed'>
+            <AccordionTrigger className='font-inter text-md font-bold'>
+              If you already have RSC+ installed
+            </AccordionTrigger>
+            <AccordionContent>
+              {' '}
+              <ol className='mt-2 flex flex-col gap-2 text-left text-base'>
+                <li>
+                  1. Download the Neat F2P world file:{' '}
+                  <StandardLink href='/downloads/01_Neat F2P.ini' target='_blank' download>
+                    01_Neat F2P.ini
+                  </StandardLink>
+                  . Your browser may block the download. If so, click on the download and select the option to download
+                  anyway. This is an RSC+ configuration file that is completely safe to download.
+                </li>
+                <li>
+                  2. Open <code>rscplus.exe</code>, wait for the client to launch.
+                </li>
+                <li>
+                  3. Once the client has launched, press <code>CTRL</code> + <code>O</code> to open RSC+ settings.
+                </li>
+                <li>
+                  4. Click the <strong>World List</strong> tab.
+                </li>
+                <li>
+                  5. Drag & drop the <code>01_Neat F2P.ini</code> file over the World List tab to import the Neat F2P
+                  world into RSC+.
+                </li>
+                <li>
+                  6. Click <strong>Apply</strong> then <strong>OK</strong> to apply changes and close RSC+
+                  settings.{' '}
+                </li>
+                <li>
+                  7. <strong>You are ready to play!</strong> Select the Neat F2P world from the world selector at the
+                  bottom of the RSC+ client and log in.
+                </li>
+              </ol>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
         <BodyText>
-          To play using RSC+, first install it if you haven&apos;t yet:{' '}
-          <StandardLink href='https://rsc.plus' target='_blank'>
-            https://rsc.plus
+          If you are having trouble with the above steps, DM <code>@BeastFable</code> on Discord, or post your issue in
+          our{' '}
+          <StandardLink href={DiscordInviteLink} target='_blank'>
+            Discord server
           </StandardLink>
-          . The following instructions will cover the Windows installation, but note that RSC+ can be installed on any
-          operating system.
+          .
         </BodyText>
-        <BodyText>
-          To install RSC+, download it, then unzip the download to your computer, and open{' '}
-          <strong>rscplus_console.exe</strong>. This creates a <strong>worlds</strong> folder in the root of the
-          directory, which you will need for the next step. Once RSC+ has fully launched, close it. Next, download the{' '}
-          <StandardLink href='/downloads/05_Neat F2P.ini' target='_blank' download>
-            Neat F2P world file
-          </StandardLink>
-          . Put this file in the <strong>worlds</strong> folder previously mentioned. Finally, launch RSC+ and select
-          the <strong>Neat F2P</strong> world.
-        </BodyText>
-        <BodyText>
-          If you are having trouble with the above steps, take a look at this video tutorial provided by Logg, the
-          caretaker of RSC+.
-        </BodyText>
-        <YouTubeVideo embedUrl='https://www.youtube.com/embed/a4aD-PL6WK0?si=_sVgn5vyC16QXzSt' />
         <BackToLink href='/play-now' className='mt-0'>
           ← Back
         </BackToLink>
