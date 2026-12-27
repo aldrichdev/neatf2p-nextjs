@@ -14,6 +14,7 @@ import { redirectTo } from '@utils/window'
 import { EventForm } from '@molecules/EventForm'
 import { DatabaseEvent } from '@globalTypes/event'
 import { sharedStyles } from '@consts/styles/shared'
+import { getErrorSubmitResult } from '@utils/formUtils'
 
 type UpdateEventPageProps = {
   /** The event that is being updated. */
@@ -56,10 +57,7 @@ const UpdateEventPage = ({ event, user }: UpdateEventPageProps) => {
         }
       })
       .catch((error: AxiosError<string>) => {
-        setSubmitResult({
-          answer: error?.response?.data || '',
-          code: 'red',
-        })
+        setSubmitResult(getErrorSubmitResult(error))
       })
   }
 

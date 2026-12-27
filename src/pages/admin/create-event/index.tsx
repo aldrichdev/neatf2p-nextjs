@@ -12,6 +12,7 @@ import { EventSubmitProps } from '@molecules/EventForm/EventForm.types'
 import { EventForm } from '@molecules/EventForm'
 import { redirectTo } from '@utils/window'
 import { sharedStyles } from '@consts/styles/shared'
+import { getErrorSubmitResult } from '@utils/formUtils'
 
 type CreateEventPageProps = {
   user: User
@@ -48,10 +49,7 @@ const CreateEventPage = ({ user }: CreateEventPageProps) => {
         }
       })
       .catch((error: AxiosError<string>) => {
-        setSubmitResult({
-          answer: error?.response?.data || '',
-          code: 'red',
-        })
+        setSubmitResult(getErrorSubmitResult(error))
       })
   }
 
