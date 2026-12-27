@@ -1,5 +1,6 @@
 import { YouTubeVideoProps } from './YouTubeVideo.types'
 
+/** This component is not used anywhere. Consider removal. It may be useful in the future though. */
 const YouTubeVideo = (props: YouTubeVideoProps) => {
   const { embedUrl } = props
 
