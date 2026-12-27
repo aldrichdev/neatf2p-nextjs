@@ -1,17 +1,22 @@
-import type { AppProps } from 'next/app'
+import type { AppContext, AppProps } from 'next/app'
 import Head from 'next/head'
 import '@theme/styles.css'
 import { MainNavigation } from '@molecules/MainNavigation'
 import emailjs from '@emailjs/browser'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Footer } from '@atoms/Footer'
 import Link from 'next/link'
 import { TooltipProvider } from '@ui/tooltip'
 import { ThemeProvider } from 'next-themes'
 import Image from 'next/image'
 import clsx from 'clsx'
+import { getWebsiteBaseUrl } from '@utils/envUtils'
+import App from 'next/app'
+import { OnlineCountProvider } from '../providers/OnlineCountProvider'
 
-export default function App({ Component, pageProps }: AppProps) {
+type Props = AppProps & { initialOnlineCount: number }
+
+export default function NeatApp({ Component, pageProps, initialOnlineCount }: Props) {
   useEffect(() => emailjs.init('NnydzXPqox79rXZ4M'), [])
 
   return (
@@ -64,12 +69,31 @@ export default function App({ Component, pageProps }: AppProps) {
             </span>
           </div>
         </Link>
-        <MainNavigation />
-        <div className='p-5 pb-10 md:pt-10'>
-          <Component {...pageProps} />
-        </div>
+        <OnlineCountProvider initialCount={initialOnlineCount}>
+          <MainNavigation />
+          <div className='p-5 pb-10 md:pt-10'>
+            <Component {...pageProps} />
+          </div>
+        </OnlineCountProvider>
         <Footer />
       </TooltipProvider>
     </ThemeProvider>
   )
+}
+
+NeatApp.getInitialProps = async (context: AppContext) => {
+  const appProps = await App.getInitialProps(context)
+
+  // Skip the fetch on client-side navigations
+  if (typeof window !== 'undefined') return appProps
+
+  try {
+    const response = await fetch(`${getWebsiteBaseUrl()}/api/getOnlinePlayerCount`)
+    if (!response.ok) return appProps
+
+    const initialOnlineCount: number = await response.json()
+    return { ...appProps, initialOnlineCount }
+  } catch {
+    return appProps
+  }
 }
