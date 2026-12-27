@@ -1,4 +1,4 @@
-import { cn } from 'cn'
+import { cn } from '@utils/cn'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 import { Accordion as AccordionPrimitive } from 'radix-ui'
 
