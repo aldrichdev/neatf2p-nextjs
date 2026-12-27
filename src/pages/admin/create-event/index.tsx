@@ -52,8 +52,6 @@ const CreateEventPage = ({ user }: CreateEventPageProps) => {
           answer: error?.response?.data || '',
           code: 'red',
         })
-
-        handleForbiddenRedirect(error)
       })
   }
 

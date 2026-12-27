@@ -60,8 +60,6 @@ const UpdateEventPage = ({ event, user }: UpdateEventPageProps) => {
           answer: error?.response?.data || '',
           code: 'red',
         })
-
-        handleForbiddenRedirect(error)
       })
   }
 

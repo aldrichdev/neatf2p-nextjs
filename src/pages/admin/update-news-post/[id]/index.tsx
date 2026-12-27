@@ -48,8 +48,6 @@ const UpdateNewsPostPage = ({ newsPost, user }: UpdateNewsPostPageProps) => {
           answer: error?.response?.data || '',
           code: 'red',
         })
-
-        handleForbiddenRedirect(error)
       })
   }
 
