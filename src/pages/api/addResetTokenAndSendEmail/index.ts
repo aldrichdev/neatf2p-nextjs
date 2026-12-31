@@ -5,19 +5,27 @@ import { OkPacket } from 'mysql'
 import { ErrorResult } from '@globalTypes/Database/ErrorResult'
 import { mailOptions, transporter } from '../../../config/nodemailer'
 import { handleError } from '@utils/api/apiUtils'
+import { getUserByEmail } from '@utils/users/users'
 
 const handler = async (req: NextApiRequest, res: NextApiResponse) => {
-  const { userId, recipientEmail } = req.body
+  const { email } = req.body
   const now = new Date().toISOString()
   const resetToken = GetRandomToken()
   const query = `UPDATE users SET resetToken = ?, dateModified = ? WHERE id = ? AND emailAddress = ?`
 
   try {
+    const user = await getUserByEmail(email)
+
+    if (!user) {
+      // Don't reveal whether it exists
+      return res.status(200).json('OK')
+    }
+
     const response: OkPacket | ErrorResult = await queryDatabase('website', query, [
       resetToken,
       now,
-      userId,
-      recipientEmail,
+      String(user.id),
+      email,
     ])
 
     if (!isOkPacket(response)) {
@@ -31,7 +39,7 @@ const handler = async (req: NextApiRequest, res: NextApiResponse) => {
     // Success. Now, send the email.
     await transporter.sendMail({
       ...mailOptions,
-      to: recipientEmail,
+      to: email,
       subject: 'Website Account Password Reset Request',
       text: `Hello, you are receiving this email because you or someone else requested a password reset for your 
         Neat F2P website account. To reset your password, click here: 

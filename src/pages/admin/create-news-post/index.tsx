@@ -11,6 +11,7 @@ import { NewsPostForm } from '@organisms/NewsPostForm'
 import { handleForbiddenRedirect, sendApiRequest } from '@utils/api/apiUtils'
 import { AxiosError } from 'axios'
 import { NewsPostSubmitProps } from '@organisms/NewsPostForm/NewsPostForm.types'
+import { getErrorSubmitResult } from '@utils/formUtils'
 
 type CreateNewsPostPageProps = {
   user: User
@@ -36,12 +37,7 @@ const CreateNewsPostPage = ({ user }: CreateNewsPostPageProps) => {
         })
       })
       .catch((error: AxiosError<string>) => {
-        setSubmitResult({
-          answer: error?.response?.data || '',
-          code: 'red',
-        })
-
-        handleForbiddenRedirect(error)
+        setSubmitResult(getErrorSubmitResult(error))
       })
   }
 

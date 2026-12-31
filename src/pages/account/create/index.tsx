@@ -12,7 +12,6 @@ import { AlreadyLoggedIn } from '@molecules/AlreadyLoggedIn'
 import { PageHeading } from '@atoms/PageHeading'
 import { Callout } from '@atoms/Callout'
 import { sendApiRequest } from '@utils/api/apiUtils'
-import axios from 'axios'
 import { renderHead } from '@utils/renderUtils'
 import { RulesAcceptanceCheckbox } from '@molecules/RulesAcceptanceCheckbox'
 import { NullUser } from '@models/NullUser'
@@ -105,29 +104,16 @@ const CreateAccountPage = ({ user }: CreateAccountPageProps) => {
           }
 
           // Log in the new user.
-          sendApiRequest('POST', '/api/ironLogin', { ...user })
+          sendApiRequest('POST', '/api/login', { email: user.emailAddress, password })
             .then(response => {
-              if (response?.status !== 200) {
+              if (response?.status === 200) {
+                // Redirect them to a page that shows they are logged in.
+                redirectTo('/account/create/success')
+              } else {
                 setSubmitDisabled(false)
                 setValidationError(
                   `An error occurred logging you into the new account: HTTP ${response?.status}: ${response?.statusText}.`,
                 )
-              } else {
-                // Update the user's session, login IP and lastLogin in the database.
-                axios.get('https://api.ipify.org/?format=json').then(response => {
-                  sendApiRequest('POST', '/api/updateWebsiteUserSession', {
-                    userId: user.id,
-                    userIp: response?.data?.ip,
-                  })
-                    .then(() => {
-                      // Redirect them to a page that shows they are logged in.
-                      redirectTo('/account/create/success')
-                    })
-                    .catch((error: { response: { data: string } }) => {
-                      setSubmitDisabled(false)
-                      setValidationError(`Couldn't update user session: ${error?.response?.data}`)
-                    })
-                })
               }
             })
             .catch((error: { response: { data: string } }) => {
