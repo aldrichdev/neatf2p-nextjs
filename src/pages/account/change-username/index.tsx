@@ -56,26 +56,11 @@ const ChangeUsernamePage = ({ user }: ChangeUsernamePageProps) => {
     const updatedUser = user
     updatedUser.username = newUsername
 
-    // Update iron user by logging out then in, and updating session info.
-    sendApiRequest('GET', '/api/ironLogout').then(() => {
-      sendApiRequest('POST', '/api/ironLogin', { ...updatedUser }).then(() => {
-        sendApiRequest('POST', '/api/updateWebsiteUserSession', {
-          userId: user.id,
-        })
-      })
-    })
-
     // Update username
-    sendApiRequest('POST', '/api/updateWebsiteUserUsername', {
-      userId: user.id,
-      newUsername,
-    })
-      .then(() => {
-        redirectTo('/account/change-username/success')
-      })
-      .catch((error: AxiosError<string>) => {
-        handleForbiddenRedirect(error)
-      })
+    // TODO: Need to test this since the surrounding code changed completely
+    sendApiRequest('POST', '/api/updateWebsiteUserUsername', { newUsername })
+      .then(() => redirectTo('/account/change-username/success'))
+      .catch((error: AxiosError<string>) => handleForbiddenRedirect(error))
   }
 
   return (

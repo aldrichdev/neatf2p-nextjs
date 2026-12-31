@@ -6,6 +6,7 @@ import { NullUser } from '@models/NullUser'
 
 export default withIronSessionApiRoute(logoutRoute, sessionOptions)
 
+// TODO: Rename to `api/logout`.
 function logoutRoute(req: NextApiRequest, res: NextApiResponse<User>) {
   req.session.destroy()
   res.json(NullUser)

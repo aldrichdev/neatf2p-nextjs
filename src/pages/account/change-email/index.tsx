@@ -7,7 +7,6 @@ import { redirectTo } from '@utils/window'
 import { FieldValidationMessage } from '@atoms/FieldValidationMessage'
 import { renderHead } from '@utils/renderUtils'
 import { sendApiRequest } from '@utils/api/apiUtils'
-import { UserExists } from '@utils/users/users'
 import { AxiosError } from 'axios'
 import { User } from '@globalTypes/User'
 import { NullUser } from '@models/NullUser'
@@ -44,15 +43,11 @@ const ChangeEmailPage = ({ user }: ChangeEmailPageProps) => {
     }
 
     // Check if new email is already taken
-    sendApiRequest('GET', `/api/getUser?email=${newEmail}`)
+    sendApiRequest('GET', `/api/isEmailTaken`, { newEmail })
       .then(async response => {
-        const result = response?.data
+        const isTaken = response?.data.isTaken
 
-        if (UserExists(result)) {
-          setFormValidationError('The email you entered is taken. Please choose another one.')
-          setButtonDisabled(false)
-          return
-        } else {
+        if (!isTaken) {
           // Send email verification
           emailjs
             .send('service_6xpikef', 'template_6xawv5v', {
@@ -62,6 +57,10 @@ const ChangeEmailPage = ({ user }: ChangeEmailPageProps) => {
             .then(() => {
               redirectTo(`/account/change-email/success?email=${newEmail}`)
             })
+        } else {
+          setFormValidationError('The email you entered is taken. Please choose another one.')
+          setButtonDisabled(false)
+          return
         }
       })
       .catch((error: AxiosError<string>) => {

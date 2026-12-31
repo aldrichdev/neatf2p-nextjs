@@ -7,4 +7,5 @@ export interface UserDataRow {
   session: string
   lastLogin: string
   isAdmin: number
+  dateModified: string
 }

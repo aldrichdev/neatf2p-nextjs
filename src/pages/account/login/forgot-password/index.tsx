@@ -3,7 +3,7 @@ import { sharedStyles } from '@consts/styles/shared'
 import { Form } from '@atoms/Form'
 import { BodyText } from '@atoms/BodyText'
 import { redirectTo } from '@utils/window'
-import { UserExists, UserIsLoggedIn } from '@utils/users/users'
+import { UserIsLoggedIn } from '@utils/users/users'
 import { AlreadyLoggedIn } from '@molecules/AlreadyLoggedIn'
 import { PageHeading } from '@atoms/PageHeading'
 import { sendApiRequest } from '@utils/api/apiUtils'
@@ -33,26 +33,15 @@ const ForgotPasswordPage = ({ user }: ForgotPasswordPageProps) => {
   const handleRequest = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    sendApiRequest('GET', `/api/getUser?email=${email}`)
-      .then(response => {
-        const result = response?.data
-        const userExists = UserExists(result)
+    sendApiRequest('POST', '/api/addResetTokenAndSendEmail', {
+      email,
+    }).catch(error => {
+      console.error(error)
+    })
 
-        if (userExists) {
-          // Persist reset token to user and reset email.
-          sendApiRequest('POST', '/api/addResetTokenAndSendEmail', {
-            userId: result.id,
-            recipientEmail: result.emailAddress,
-          }).catch(error => {
-            console.error(error)
-          })
-        }
-
-        // Whether or not the user exists, redirect to success page.
-        // We will not tell the user trying to reset whether the account exists.
-        redirectTo('/account/login/forgot-password/success')
-      })
-      .catch((error: string) => error)
+    // Whether or not the user exists, redirect to success page.
+    // We will not tell the user trying to reset whether the account exists.
+    redirectTo('/account/login/forgot-password/success')
   }
 
   return (

@@ -4,7 +4,6 @@ import { handleQuery } from '@utils/api/apiHandler'
 
 const handler = async (req: NextApiRequest, res: NextApiResponse<User>) => {
   const { userId } = req.query
-  // TODO: Why is this `neat-f2p-session-cookie` here and in `apiUtils`, but `neat-f2p-session` other places?
   const sessionCookie = req.headers?.['neat-f2p-session-cookie']
 
   if (!userId || typeof userId !== 'string' || !sessionCookie || typeof sessionCookie !== 'string') {
